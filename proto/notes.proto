@@ -1,0 +1,96 @@
+syntax = "proto3";
+
+package notes;
+option go_package = "github.com/your-username/notes-service/gen/notes;notes";
+
+import "google/api/annotations.proto";
+import "protoc-gen-openapiv2/options/annotations.proto";
+
+option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_swagger) = {
+  info: {
+    title: "Notes Service";
+    version: "1.0";
+    contact: {
+      name: "Notes Service";
+      url: "https://github.com/your-username/notes-service";
+    };
+  };
+  schemes: HTTP;
+  schemes: HTTPS;
+  consumes: "application/json";
+  produces: "application/json";
+};
+
+service NotesService {
+  rpc CreateNote(CreateNoteRequest) returns (NoteResponse) {
+    option (google.api.http) = {
+      post: "/v1/notes"
+      body: "*"
+    };
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      summary: "Create a new note"
+      description: "Create a new note with title and content"
+    };
+  }
+
+  rpc GetNote(GetNoteRequest) returns (NoteResponse) {
+    option (google.api.http) = {
+      get: "/v1/notes/{id}"
+    };
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      summary: "Get a note"
+      description: "Get a note by ID"
+    };
+  }
+
+  rpc DeleteNote(DeleteNoteRequest) returns (DeleteNoteResponse) {
+    option (google.api.http) = {
+      delete: "/v1/notes/{id}"
+    };
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      summary: "Delete a note"
+      description: "Delete a note by ID"
+    };
+  }
+
+  rpc ListNotes(ListNotesRequest) returns (ListNotesResponse) {
+    option (google.api.http) = {
+      get: "/v1/notes"
+    };
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      summary: "List all notes"
+      description: "Get all notes"
+    };
+  }
+}
+
+message CreateNoteRequest {
+  string title = 1;
+  string content = 2;
+}
+
+message GetNoteRequest {
+  string id = 1;
+}
+
+message DeleteNoteRequest {
+  string id = 1;
+}
+
+message DeleteNoteResponse {
+  bool success = 1;
+}
+
+message ListNotesRequest {}
+
+message ListNotesResponse {
+  repeated NoteResponse notes = 1;
+}
+
+message NoteResponse {
+  string id = 1;
+  string title = 2;
+  string content = 3;
+  string created_at = 4;
+  string updated_at = 5;
+}
